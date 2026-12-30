@@ -4,7 +4,7 @@ import { childPath, type FsPath, READ_BUFFER_ENTRIES, validatePath } from '../li
 import { busyWait, getRetryDelay, isRetryableError } from '../retry.ts';
 import type { RmOptions, RmPath } from '../types.ts';
 import { createEISDIR } from './errors.ts';
-import { fixWinEPERMSync, shouldFixEPERM } from './fixWinEPERM.ts';
+import { fixWinEPERMSync, shouldFixEPERM } from './fix-win-eperm.ts';
 
 /**
  * Run one operation with retries. Returns undefined when the entry is gone (ENOENT with force,

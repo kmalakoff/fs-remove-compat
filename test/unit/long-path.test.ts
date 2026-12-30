@@ -3,7 +3,7 @@ import { rm, rmSync, safeRm, safeRmSync } from 'fs-remove-compat';
 import path from 'path';
 
 import { toBuffer } from '../../src/lib/path.ts';
-import { buildLongTree, LONG_PATH_FILE_LENGTH, leafEntries, longTreeExists, removeLongTree } from '../lib/longPath.ts';
+import { buildLongTree, LONG_PATH_FILE_LENGTH, leafEntries, longTreeExists, removeLongTree } from '../lib/long-path.ts';
 import { TMP_DIR } from '../lib/scratch.ts';
 
 const IS_WIN32 = process.platform === 'win32';

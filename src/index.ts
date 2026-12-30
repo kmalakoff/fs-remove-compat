@@ -10,11 +10,11 @@
 
 // Strict ponyfills (match Node.js fs.rm behavior)
 export { default as rm } from './rm.ts';
-export { default as rmSync } from './rmSync.ts';
+export { default as rmSync } from './rm-sync.ts';
 
 // Enhanced variants (Windows-friendly defaults)
-export { default as safeRm } from './safeRm.ts';
-export { default as safeRmSync } from './safeRmSync.ts';
+export { default as safeRm } from './safe-rm.ts';
+export { default as safeRmSync } from './safe-rm-sync.ts';
 
 // Types
 export type { RmCallback, RmOptions, RmPath } from './types.ts';

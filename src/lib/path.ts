@@ -1,7 +1,7 @@
 import { join, sep } from 'path';
 import url from 'url';
 import type { RmPath } from '../types.ts';
-import { fileURLToPath } from './fileURLToPath.ts';
+import { fileURLToPath } from './file-url-to-path.ts';
 import { invalidType } from './options.ts';
 
 export type FsPath = string | Buffer;

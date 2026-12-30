@@ -3,7 +3,7 @@ import fs from 'fs';
 import { safeRmSync } from 'fs-remove-compat';
 import mkdirp from 'mkdirp-classic';
 import path from 'path';
-import { fixWinEPERM, fixWinEPERMSync, shouldFixEPERM } from '../../../src/fallback/fixWinEPERM.ts';
+import { fixWinEPERM, fixWinEPERMSync, shouldFixEPERM } from '../../../src/fallback/fix-win-eperm.ts';
 import { isWindows } from '../../lib/platform.ts';
 import { createScratch, TMP_DIR } from '../../lib/scratch.ts';
 

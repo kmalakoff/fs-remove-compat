@@ -4,7 +4,7 @@ import { safeRmSync } from 'fs-remove-compat';
 import mkdirp from 'mkdirp-classic';
 import path from 'path';
 import url from 'url';
-import fallbackRmSync from '../../../src/fallback/rmSync.ts';
+import fallbackRmSync from '../../../src/fallback/rm-sync.ts';
 import { HAS_BUFFER_PATHS, toBuffer } from '../../../src/lib/path.ts';
 import { closeLocks, type FileLock, lockFile } from '../../lib/lock.ts';
 import { isWindows } from '../../lib/platform.ts';

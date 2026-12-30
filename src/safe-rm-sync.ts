@@ -1,4 +1,4 @@
-import fallbackRmSync from './fallback/rmSync.ts';
+import fallbackRmSync from './fallback/rm-sync.ts';
 import { withSafeDefaults } from './retry.ts';
 import type { RmOptions, RmPath } from './types.ts';
 

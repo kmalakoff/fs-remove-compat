@@ -6,6 +6,7 @@ import path from 'path';
 import { isWindows } from '../lib/platform.ts';
 import { errorCode, intact, invalidOptions, nativeRmSync, options, tree } from '../lib/removal.ts';
 import { createScratch, TMP_DIR } from '../lib/scratch.ts';
+import { symlinkOrSkip } from '../lib/symlink-or-skip.ts';
 
 const { setupTmp, cleanTmp } = createScratch(safeRmSync);
 
@@ -66,27 +67,22 @@ describe('rmSync', () => {
   });
 
   describe('symlinks', () => {
-    // Skip on Windows due to symlink permissions
-    beforeEach(function () {
-      if (isWindows) return this.skip();
-    });
-
-    it('should remove a symlink without removing target', () => {
+    it('should remove a symlink without removing target', function () {
       const targetPath = path.join(TMP_DIR, 'symlink-target.txt');
       const linkPath = path.join(TMP_DIR, 'symlink.txt');
       fs.writeFileSync(targetPath, 'target content');
-      fs.symlinkSync(targetPath, linkPath);
+      symlinkOrSkip(this, targetPath, linkPath);
       assert.ok(fs.existsSync(linkPath), 'symlink should exist');
       rmSync(linkPath);
       assert.ok(!fs.existsSync(linkPath), 'symlink should be removed');
       assert.ok(fs.existsSync(targetPath), 'target should still exist');
     });
 
-    it('should remove directory containing symlinks recursively', () => {
+    it('should remove directory containing symlinks recursively', function () {
       const dirPath = path.join(TMP_DIR, 'dir-with-symlink');
       mkdirp.sync(dirPath);
       fs.writeFileSync(path.join(dirPath, 'target.txt'), 'content');
-      fs.symlinkSync('target.txt', path.join(dirPath, 'link.txt'));
+      symlinkOrSkip(this, 'target.txt', path.join(dirPath, 'link.txt'));
       rmSync(dirPath, { recursive: true });
       assert.ok(!fs.existsSync(dirPath), 'dir should be removed');
     });

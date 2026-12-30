@@ -10,8 +10,9 @@ export interface FileLock {
 export function lockFile(file: string, releaseFile: string, callback: (error: Error | null, lock?: FileLock) => void): void {
   const quote = (value: string) => `'${value.replace(/'/g, "''")}'`;
   const script = `$ErrorActionPreference='Stop'; $handle=[IO.File]::Open(${quote(file)}, 'Open', 'ReadWrite', 'None');
-try { [Console]::WriteLine('READY'); $watch=[Diagnostics.Stopwatch]::StartNew();
-while (!(Test-Path -LiteralPath ${quote(releaseFile)})) { if ($watch.Elapsed.TotalSeconds -gt 60) { throw 'Lock release was not signaled' }; Start-Sleep -Milliseconds 20 }
+$eof=[Console]::OpenStandardInput().CopyToAsync([IO.Stream]::Null)
+try { [Console]::WriteLine('READY');
+while (!(Test-Path -LiteralPath ${quote(releaseFile)})) { if ($eof.IsCompleted) { throw 'Lock release was not signaled' }; Start-Sleep -Milliseconds 20 }
 $delay=[int](Get-Content -LiteralPath ${quote(releaseFile)}); if ($delay -gt 0) { Start-Sleep -Milliseconds $delay }
 } finally { $handle.Dispose() }`;
   const encoded = (typeof Buffer.from === 'function' ? Buffer.from(script, 'utf16le') : new Buffer(script, 'utf16le')).toString('base64');

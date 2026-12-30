@@ -3,7 +3,7 @@ import fs from 'fs';
 import { safeRmSync } from 'fs-remove-compat';
 import path from 'path';
 import url from 'url';
-import { fileURLToPath } from '../../../src/lib/fileURLToPath.ts';
+import { fileURLToPath } from '../../../src/lib/file-url-to-path.ts';
 import { isWindows } from '../../lib/platform.ts';
 import { errorCode } from '../../lib/removal.ts';
 import { createScratch, TMP_DIR } from '../../lib/scratch.ts';

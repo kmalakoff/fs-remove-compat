@@ -4,7 +4,7 @@ import { childPath, type FsPath, READ_BUFFER_ENTRIES, validatePath } from '../li
 import { getRetryDelay, isRetryableError } from '../retry.ts';
 import type { RmCallback, RmOptions, RmPath } from '../types.ts';
 import { createEISDIR } from './errors.ts';
-import { fixWinEPERM, shouldFixEPERM } from './fixWinEPERM.ts';
+import { fixWinEPERM, shouldFixEPERM } from './fix-win-eperm.ts';
 
 type Attempt = (path: FsPath, options: Required<RmOptions>, attempt: number, callback: RmCallback) => void;
 

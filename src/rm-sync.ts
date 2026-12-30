@@ -1,5 +1,5 @@
 import fs from 'fs';
-import fallbackRmSync from './fallback/rmSync.ts';
+import fallbackRmSync from './fallback/rm-sync.ts';
 import { validateNativeOptions } from './lib/options.ts';
 import { validatePath } from './lib/path.ts';
 import { isWindows } from './lib/platform.ts';
